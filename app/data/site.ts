@@ -3,7 +3,7 @@ export const site = {
   shortName: 'Rahardian',
   initials: 'RD',
   role: 'Senior Software Engineer | Backend',
-  url: 'https://tanardi94.vercel.app',
+  url: 'https://rahardiandb.web.id',
   email: 'tan.ardi94@gmail.com',
   phone: '+62 896 3743 8184',
   location: 'Surabaya, Indonesia',

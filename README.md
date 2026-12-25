@@ -9,7 +9,7 @@ outcome.
 Availability is open to all full-time software engineering roles, remote or onsite, including
 international roles. Freelance work is also welcome.
 
-Live site: [tanardi94.vercel.app](https://tanardi94.vercel.app)
+Live site: [rahardiandb.web.id](https://rahardiandb.web.id)
 
 ## Stack
 
