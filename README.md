@@ -1,140 +1,154 @@
-# Backend Developer Portfolio Template
+# Rahardian Dewa Bimantara - Portfolio
 
-[Demo](https://www.devportfoliotemplates.com/portfolio-templates/backend-developer)
+Personal portfolio for Rahardian Dewa Bimantara, a Senior Software Engineer working on
+backend systems, transaction flows and APIs, with a parallel focus on applied AI and
+automated systems. The site uses one editorial direction, **Engineering Dossier**: calm,
+recruiter-scannable files that state the constraint, the decision, the system and the
+outcome.
 
-## Getting Started
+Availability is open to all full-time software engineering roles, remote or onsite, including
+international roles. Freelance work is also welcome.
 
-You have two options to get started with this template:
+Live site: [tanardi94.vercel.app](https://tanardi94.vercel.app)
 
-### Option 1: Using Git Sparse Checkout
+## Stack
 
-If you want to clone only this specific template:
+- Next.js 15 (App Router) and React 19
+- TypeScript
+- Tailwind CSS 3.4
+- Framer Motion 12 (route transition only)
+- `next/font` for Archivo and IBM Plex Mono
 
-```bash
-git clone --no-checkout https://github.com/devportfoliotemplates/devportfoliotemplates.git
-cd devportfoliotemplates
-git sparse-checkout init --cone
-git sparse-checkout set backend-developer-portfolio-template
-git checkout
+No additional animation or UI libraries are used.
+
+## Design
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| Paper | `#F4F4F1` | `#0F1216` |
+| Paper deep | `#E7E8E3` | `#171B21` |
+| Ink | `#101216` | `#F2F1EC` |
+| Muted | `#4D535A` | `#A6ADB7` |
+| Line | `#D0D2CD` | `#2C323A` |
+| Accent | `#2447FF` | `#5F7DFF` |
+| Accent ink | `#1D3BD7` | `#9DB3FF` |
+| Accent bright | `#8CA0FF` | `#B7C6FF` |
+| Panel | `#101216` | `#07090C` |
+| On panel | `#F4F4F1` | `#F4F3EE` |
+| On panel muted | `#A7ADB6` | `#A6ADB7` |
+
+Small accent text uses the accent-ink value; accent-bright is reserved for text and fills on
+dark panels. Tailwind reads colours from RGB channel variables, so opacity modifiers such as
+`bg-panel/70` work as expected.
+
+### Appearance: Light / Dark / System
+
+- A three-way control switches between **Light**, **Dark** and **System**. System is the
+  default and follows `prefers-color-scheme` live.
+- The compact icon control sits in the header from 1024px up; below that the same control
+  with text labels sits in the footer, so exactly one is visible per viewport.
+- The choice is stored in `localStorage` (`rd-portfolio-theme`) as `light`, `dark` or
+  `system`. With System, nothing is stored until the visitor picks a mode.
+- An inline script in `<head>` applies the resolved theme to `<html data-theme>` and
+  `color-scheme` before first paint, so dark visitors never see a light flash.
+  `ThemeProvider` (`app/components/ThemeProvider.tsx`) owns the React state and reacts to
+  system changes; `ThemeToggle` (`app/components/ThemeToggle.tsx`) renders the control.
+- Both palettes are checked against WCAG AA contrast and axe rules, and all motion respects
+  `prefers-reduced-motion`.
+
+### Header identity
+
+The header keeps the name and role prominent: monogram, full name in bold (clamp `1.2rem`
+to `1.42rem`), and a highlighted role chip reading **Senior Software Engineer | Backend**
+in the accent colour. It is a single row from 768px up and a compact two-row bar on mobile
+(identity, then navigation with the CV link and, from 1024px, the appearance control).
+`--header-h` exposes its height to anchor scrolling.
+
+## Pages
+
+- `/` - hero and cover sheet, selected work grouped by role, capabilities, contact CTA
+- `/about` - profile, experience (IDN case files grouped under one role), selected projects,
+  education, certifications, languages
+- `/work/top-up`, `/work/saweria`, `/work/web-publishers`, `/work/jagel` - case files
+- 404 - designed not-found page
+- `/sitemap.xml`, `/robots.txt`, `/icon.svg`, `/og-image.png`
+
+Case files `01` (Game top-up & vouchers), `02` (Saweria: donations, APIs & production) and
+`03` (Web publishers: CMS, community & AI) belong to the same IDN role beginning August
+2022; file `04` belongs to Jagel. The home page and About page group the IDN files under
+one role block so the period and title appear once, and each case page links to its sibling
+files.
+
+The applied AI work lives in file `03`: AI tools for generating and summarizing articles
+for IDN's web publisher brands (IDN Times, Popbela, Popmama and Fortune), alongside CMS,
+community and website development for those brands. AI and automation are also highlighted
+in the home hero, capabilities and stack list, and in the About profile.
+
+## Project structure
+
+```text
+app/
+  data/site.ts                    Single source of truth for all copy and case study content
+  components/
+    Header.tsx                    Sticky header with identity, navigation, CV link, theme toggle
+    Footer.tsx                    Footer links and mobile appearance control
+    HomeView.tsx                  Home page
+    AboutView.tsx                 About page
+    WorkView.tsx                  Case file template
+    NotFoundView.tsx              404 page
+    ContactCta.tsx                Contact call to action
+    ThemeProvider.tsx             Theme preference state, storage and system listener
+    ThemeToggle.tsx               Light / Dark / System segmented control
+    SmoothAnchors.tsx             Header-offset anchor scrolling
+  about/page.tsx                  About route metadata
+  work/[slug]/page.tsx            Statically generated case files
+  globals.css                     Tokens (light + dark), utilities, theme control, reduced-motion
+  layout.tsx                      Fonts, metadata, JSON-LD, theme script, provider, header, footer
+  not-found.tsx                   404 route
+  page.tsx                        Home route metadata
+  sitemap.ts                      Sitemap
+  robots.ts                       Robots rules
+  template.tsx                    Route transition line
+public/
+  Rahardian_Dewa_Bimantara_Backend.pdf   Downloadable CV
+  og-image.png                            1200x630 Open Graph image
 ```
 
-### Option 2: Direct Download
+## Editing content
 
-You can download this template as a ZIP file:
+All copy lives in `app/data/site.ts`:
 
-1. Visit [download-directory.github.io](https://download-directory.github.io/)
-2. Paste the URL of this portfolio folder: `https://github.com/devportfoliotemplates/devportfoliotemplates/tree/main/backend-developer-portfolio-template`
-3. Download and extract the ZIP file
+- `site` - contact details, role, CV path, social links and default description
+- `nav` - header links
+- `works` - case file content: summary, context, ownership list, optional `flow` (top-up) or
+  `modules` (Saweria, web publishers, Jagel), outcome, `stack` (or `focus` when a file has
+  no CV-backed stack list), SEO fields and the `dossier` (constraint / decision) pair
+- `workGroups` - groups case files under one role block by company
+- `capabilities`, `stackGroups` - home page practice section
+- `experience`, `earlierExperience` - About page track record, with `files` linking a role
+  to its case files
+- `selectedProjects`, `education`, `certifications`
 
-### Running the Template
+Content is limited to facts on the latest CV
+(`public/Rahardian_Dewa_Bimantara_Backend.pdf`) plus details Rahardian supplied directly:
+the IDN web publisher brands (IDN Times, Popbela, Popmama, Fortune), their CMS, community
+and website work, that the AI article generation and summarization tools came from that
+web publisher side, and the current availability. Case flows and modules describe the
+scope conceptually; they do not claim providers, infrastructure choices or numbers beyond
+those sources.
 
-Once you have the template:
-
-1. Install dependencies:
+## Commands
 
 ```bash
 npm install
-# or
-yarn install
-# or
-pnpm install
+npm run dev      # local development
+npm run lint     # lint
+npm run build    # production build
+npm run start    # serve the production build
 ```
-
-2. Run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-```
-
-3. Open [http://localhost:3000](http://localhost:3000) in your browser to see the portfolio.
-
-## Customization
-
-### Personal Information
-
-1. Update metadata in `app/layout.tsx`:
-
-   - Site title
-   - Description
-   - Open Graph metadata
-   - Favicon
-
-2. Modify content in `app/page.tsx`:
-
-   - Hero section
-   - About section
-   - Projects
-   - Contact information
-
-3. Replace assets:
-   - Replace images in the `public` directory
-   - Update social media icons
-   - Modify logo if needed
-
-### Styling
-
-1. Colors and Theme:
-
-   - Customize colors in `tailwind.config.js`
-   - Modify theme variables in `app/globals.css`
-
-2. Typography:
-
-   - Update font families in `tailwind.config.js`
-   - Modify text sizes and weights
-
-3. Layout:
-   - Adjust spacing and padding in component files
-   - Modify responsive breakpoints in `tailwind.config.js`
-
-## Troubleshooting
-
-### Common Issues
-
-1. **Build Errors**
-
-   - Ensure all dependencies are installed
-   - Clear `.next` folder and node_modules
-   - Run `npm install` again
-
-2. **Styling Issues**
-
-   - Run `npm run build` to ensure TailwindCSS classes are generated
-   - Check for conflicting styles in `globals.css`
-
-3. **Image Loading**
-   - Verify images are in the correct format (PNG, JPG, WebP)
-   - Check image paths are correct
-   - Ensure images are in the `public` directory
 
 ## Deployment
 
-Follow these steps to deploy your portfolio for free using GitHub and Vercel:
-
-1. Create a new GitHub repository
-
-2. Push your portfolio to GitHub
-
-3. Deploy with Vercel:
-   - Go to [Vercel](https://vercel.com)
-   - Sign up or log in with GitHub
-   - Click "New Project"
-   - Import your GitHub repository
-   - Vercel will automatically detect Next.js
-   - Click "Deploy"
-
-Your portfolio will be live in minutes with a free Vercel domain (e.g., `your-repo.vercel.app`). You can later add a custom domain in your Vercel project settings.
-
-## Support
-
-If you find these templates helpful, please consider:
-
-- Starring the repository ⭐
-- Sharing with other developers
-- [Buying me a coffee](https://www.buymeacoffee.com/andreiancu) ☕
-
-For issues and feature requests, please [create an issue](https://github.com/devportfoliotemplates/devportfoliotemplates/issues).
+The site is a static Next.js build and deploys on Vercel with the default Next.js preset.
+Set the production domain in `site.url` (`app/data/site.ts`) if it changes, since canonical
+URLs, Open Graph URLs, JSON-LD and the sitemap all read from it.

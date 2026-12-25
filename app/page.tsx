@@ -1,17 +1,10 @@
-'use client';
+import type { Metadata } from 'next';
+import HomeView from './components/HomeView';
 
-import HeroSection from './components/HeroSection';
-import SystemArchitecture from './components/SystemArchitecture';
-// import TechnicalMetrics from './components/TechnicalMetrics';
-import ContactSection from './components/ContactSection';
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
-export default function BackendPortfolio() {
-	return (
-		<main className="min-h-screen bg-[#1A1A1A] text-white overflow-x-hidden">
-			<HeroSection />
-			<SystemArchitecture />
-			{/* <TechnicalMetrics /> */}
-			<ContactSection />
-		</main>
-	);
+export default function HomePage() {
+  return <HomeView />;
 }
